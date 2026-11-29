@@ -1,0 +1,25 @@
+[project]
+name = "rfm-segmentation"
+version = "0.1.0"
+description = "RFM + KMeans customer segmentation with business-ready segment profiles"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Suraj Kumar Ajampudi" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
