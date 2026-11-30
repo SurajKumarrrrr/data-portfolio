@@ -24,3 +24,4 @@ Stack across the projects: Python, SQL, pandas/Polars, PySpark, dbt, Airflow, Du
 | [ab-test-analysis-toolkit](https://github.com/SurajKumarrrrr/ab-test-analysis-toolkit) | A/B testing toolkit: power analysis, z/Welch tests, CUPED, Bayesian Beta-Binomial, SRM checks, peeking simulation | 2026-11-27 |
 | [mlflow-experiment-tracking](https://github.com/SurajKumarrrrr/mlflow-experiment-tracking) | Reproducible ML training with MLflow: config-driven experiments, model registry with champion/challenger gate, reports | 2026-11-28 |
 | [customer-segmentation-rfm](https://github.com/SurajKumarrrrr/customer-segmentation-rfm) | RFM + KMeans customer segmentation: quintile scoring, k selection, named segments, CRM action profiles | 2026-11-29 |
+| [fraud-detection-imbalanced](https://github.com/SurajKumarrrrr/fraud-detection-imbalanced) | Credit-card fraud detection on imbalanced data: SMOTE vs class weights, PR-AUC, cost-based threshold tuning | 2026-11-30 |
