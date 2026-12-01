@@ -1,1 +1,0 @@
-{"description": "Incremental REST API ingestion into DuckDB: watermarks, keyset pagination, retries with backoff, crash-safe resume", "topics": ["python", "data-engineering", "etl", "api", "duckdb", "httpx", "incremental-load", "pytest"]}
