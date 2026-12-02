@@ -1,0 +1,7 @@
+route_id,service_id,trip_id,direction_id
+R1,WD,R1_1,0
+R1,WD,R1_2,0
+R1,WD,R1_3,0
+R2,WD,R2_1,0
+R2,WD,R2_2,0
+R1,SU,R1_SU,0
