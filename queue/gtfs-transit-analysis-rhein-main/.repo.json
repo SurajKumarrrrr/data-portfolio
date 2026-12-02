@@ -1,1 +1,0 @@
-{"description": "GTFS transit analysis for Rhein-Main: headways, coverage, CSA travel-time maps with DuckDB SQL + pandas", "topics": ["python", "gtfs", "public-transport", "duckdb", "sql", "geospatial", "data-analysis", "pandas"]}

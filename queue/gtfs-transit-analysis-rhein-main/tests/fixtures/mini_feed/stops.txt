@@ -1,7 +1,0 @@
-stop_id,stop_name,stop_lat,stop_lon
-A,A Platz,50.1000,8.6000
-B,B Straße,50.1000,8.6140
-C,C Bahnhof,50.1000,8.6280
-D,D Bahnhof,50.1000,8.6420
-C2,C Bahnhof Bus,50.1010,8.6280
-E,E Unused,50.1000,8.7000
