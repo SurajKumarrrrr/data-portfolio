@@ -27,3 +27,4 @@ Stack across the projects: Python, SQL, pandas/Polars, PySpark, dbt, Airflow, Du
 | [fraud-detection-imbalanced](https://github.com/SurajKumarrrrr/fraud-detection-imbalanced) | Credit-card fraud detection on imbalanced data: SMOTE vs class weights, PR-AUC, cost-based threshold tuning | 2026-11-30 |
 | [incremental-api-ingestion](https://github.com/SurajKumarrrrr/incremental-api-ingestion) | Incremental REST API ingestion into DuckDB: watermarks, keyset pagination, retries with backoff, crash-safe resume | 2026-12-01 |
 | [gtfs-transit-analysis-rhein-main](https://github.com/SurajKumarrrrr/gtfs-transit-analysis-rhein-main) | GTFS transit analysis for Rhein-Main: headways, coverage, CSA travel-time maps with DuckDB SQL + pandas | 2026-12-02 |
+| [polars-vs-pandas-benchmark](https://github.com/SurajKumarrrrr/polars-vs-pandas-benchmark) | Reproducible benchmark of pandas vs Polars vs DuckDB on 7 analytics queries, with cross-engine result validation | 2026-12-03 |
