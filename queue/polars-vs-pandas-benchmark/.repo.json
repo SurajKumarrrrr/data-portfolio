@@ -1,0 +1,1 @@
+{"description": "Reproducible benchmark of pandas vs Polars vs DuckDB on 7 analytics queries, with cross-engine result validation", "topics": ["python", "data-engineering", "polars", "pandas", "duckdb", "benchmark", "parquet", "performance"]}

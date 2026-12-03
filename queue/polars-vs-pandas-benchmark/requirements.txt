@@ -1,0 +1,7 @@
+pandas>=3.0,<4
+polars>=2.0,<3
+duckdb>=2.0,<3
+pyarrow>=20,<30
+numpy>=2.0,<3
+pytest>=8,<10
+ruff>=0.6
