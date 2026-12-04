@@ -1,1 +1,0 @@
-{"description": "Local Delta Lake lakehouse with delta-rs: bronze/silver/gold, MERGE upserts, time travel, schema evolution", "topics": ["python", "data-engineering", "delta-lake", "lakehouse", "medallion-architecture", "pyarrow", "etl"]}

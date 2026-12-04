@@ -28,3 +28,4 @@ Stack across the projects: Python, SQL, pandas/Polars, PySpark, dbt, Airflow, Du
 | [incremental-api-ingestion](https://github.com/SurajKumarrrrr/incremental-api-ingestion) | Incremental REST API ingestion into DuckDB: watermarks, keyset pagination, retries with backoff, crash-safe resume | 2026-12-01 |
 | [gtfs-transit-analysis-rhein-main](https://github.com/SurajKumarrrrr/gtfs-transit-analysis-rhein-main) | GTFS transit analysis for Rhein-Main: headways, coverage, CSA travel-time maps with DuckDB SQL + pandas | 2026-12-02 |
 | [polars-vs-pandas-benchmark](https://github.com/SurajKumarrrrr/polars-vs-pandas-benchmark) | Reproducible benchmark of pandas vs Polars vs DuckDB on 7 analytics queries, with cross-engine result validation | 2026-12-03 |
+| [delta-lake-local-lakehouse](https://github.com/SurajKumarrrrr/delta-lake-local-lakehouse) | Local Delta Lake lakehouse with delta-rs: bronze/silver/gold, MERGE upserts, time travel, schema evolution | 2026-12-04 |
