@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "LineItemV1": {
+      "properties": {
+        "quantity": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "sku": {
+          "pattern": "^SKU-\\d{3}$",
+          "title": "Sku",
+          "type": "string"
+        },
+        "unit_price": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Unit Price",
+          "type": "number"
+        }
+      },
+      "required": [
+        "sku",
+        "quantity",
+        "unit_price"
+      ],
+      "title": "LineItemV1",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "amount_eur": {
+      "exclusiveMinimum": 0,
+      "maximum": 100000,
+      "title": "Amount Eur",
+      "type": "number"
+    },
+    "channel": {
+      "anyOf": [
+        {
+          "enum": [
+            "web",
+            "app",
+            "store"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Channel"
+    },
+    "customer_id": {
+      "pattern": "^CUST-\\d{5}$",
+      "title": "Customer Id",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/LineItemV1"
+      },
+      "maxItems": 50,
+      "minItems": 1,
+      "title": "Items",
+      "type": "array"
+    },
+    "order_id": {
+      "pattern": "^ORD-\\d{8}$",
+      "title": "Order Id",
+      "type": "string"
+    },
+    "order_ts": {
+      "format": "date-time",
+      "title": "Order Ts",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "created",
+        "paid",
+        "shipped",
+        "cancelled",
+        "refunded"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "order_id",
+    "customer_id",
+    "order_ts",
+    "status",
+    "items",
+    "amount_eur"
+  ],
+  "title": "OrderEventV1_1",
+  "type": "object",
+  "x-contract": {
+    "name": "order_event",
+    "version": "1.1.0"
+  }
+}

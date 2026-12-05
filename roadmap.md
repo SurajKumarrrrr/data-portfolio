@@ -23,7 +23,7 @@ Reorder, add or delete lines freely. Format: `- [ ] repo-name — one-line idea`
 - [x] gtfs-transit-analysis-rhein-main — analysis of a GTFS public-transport feed (RMV-style): service frequency, coverage maps
 - [x] polars-vs-pandas-benchmark — reproducible benchmark of Polars vs pandas vs DuckDB on common transformations
 - [x] delta-lake-local-lakehouse — local lakehouse with delta-rs: bronze/silver/gold layers, time travel, schema evolution
-- [ ] data-contracts-pydantic — data contracts between producer and consumer with Pydantic, versioning and contract tests
+- [x] data-contracts-pydantic — data contracts between producer and consumer with Pydantic, versioning and contract tests
 - [ ] cli-data-profiler — installable Python CLI that profiles CSV/Parquet files and outputs an HTML report
 - [ ] iot-anomaly-detection — anomaly detection on machine sensor data (Isolation Forest, rolling z-scores), Industrie 4.0 framing
 - [ ] recommender-system-implicit — product recommender with implicit feedback (ALS) and offline evaluation (precision@k)
