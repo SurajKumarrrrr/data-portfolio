@@ -1,1 +1,0 @@
-{"description": "Versioned data contracts with Pydantic v2: compatibility checker, semver CI gate, DLQ validation, upcasters", "topics": ["python", "data-engineering", "data-contracts", "pydantic", "data-quality", "schema-evolution", "json-schema", "pytest"]}
