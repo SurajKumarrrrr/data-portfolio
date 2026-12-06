@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Test
+        run: pytest -q --cov=dataprof
+      - name: Dogfood - profile sample data and gate on the clean variant
+        run: |
+          python scripts/make_sample_data.py --rows 20000
+          dataprof data/orders.csv -o reports/orders_profile.html
+          dataprof data/orders_clean.csv --no-html --fail-on warning --ignore missing:review_text
+      - uses: actions/upload-artifact@v4
+        if: matrix.python-version == '3.12'
+        with:
+          name: sample-profile-report
+          path: reports/orders_profile.html

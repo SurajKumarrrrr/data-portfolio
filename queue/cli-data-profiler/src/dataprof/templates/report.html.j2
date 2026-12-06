@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile · {{ p.source }}</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #e4e3df;
+    --accent: #2f6fb3; --error: #b3261e; --warning: #a15c00; --info: #2f6fb3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --card: #1f1f1d; --text: #ecebe7; --muted: #a09f99; --line: #33332f;
+      --accent: #7fb0e6; --error: #f2857d; --warning: #e8b05a; --info: #7fb0e6;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 32px 0 12px; }
+  .muted { color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .tile, .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .tile .v { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tile .k { color: var(--muted); font-size: 12px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  .sev { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .sev-error { color: var(--error); } .sev-warning { color: var(--warning); } .sev-info { color: var(--info); }
+  .cols { display: grid; gap: 12px; }
+  .col-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .col-head h3 { margin: 0; font-size: 15px; font-family: ui-monospace, Menlo, monospace; }
+  .pill { font-size: 11px; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+  .col-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 16px; margin-top: 8px; }
+  @media (max-width: 720px) { .col-body { grid-template-columns: 1fr; } }
+  .bars { width: 100%; height: auto; fill: var(--accent); opacity: .85; }
+  .kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 2px 12px; }
+  .kv div { display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px dotted var(--line); }
+  .kv span:first-child { color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>{{ p.source }}</h1>
+  <div class="muted">{{ p.file_format | upper }} · {{ p.file_size_bytes | bytes }}
+    {% if p.sampled %}· profiled a random sample of {{ p.profiled_rows | thousands }} of {{ p.total_rows | thousands }} rows{% endif %}</div>
+
+  <h2>Overview</h2>
+  <div class="tiles">
+    <div class="tile"><div class="v">{{ p.total_rows | thousands }}</div><div class="k">rows</div></div>
+    <div class="tile"><div class="v">{{ p.n_columns }}</div><div class="k">columns</div></div>
+    <div class="tile"><div class="v">{{ p.missing_cells_pct }}%</div><div class="k">missing cells</div></div>
+    <div class="tile"><div class="v">{{ p.duplicate_rows | thousands }}</div><div class="k">duplicate rows ({{ p.duplicate_rows_pct }}%)</div></div>
+    <div class="tile"><div class="v">{{ p.memory_bytes | bytes }}</div><div class="k">in memory</div></div>
+    <div class="tile"><div class="v">{{ p.alerts | length }}</div><div class="k">alerts</div></div>
+  </div>
+  <p class="muted">Column types:
+    {% for t, n in p.type_counts.items() %}{{ t }} {{ n }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+
+  <h2>Alerts</h2>
+  {% if p.alerts %}
+  <div class="card scroll"><table>
+    <tr><th>Severity</th><th>Column</th><th>Rule</th><th>Message</th></tr>
+    {% for a in p.alerts %}
+    <tr><td class="sev sev-{{ a.severity }}">{{ a.severity }}</td><td><code>{{ a.column or "—" }}</code></td>
+        <td>{{ a.rule }}</td><td>{{ a.message }}</td></tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="muted">No alerts. 🎉</p>{% endif %}
+
+  <h2>Columns</h2>
+  <div class="cols">
+  {% for c in p.columns %}
+    <section class="card" id="col-{{ loop.index }}">
+      <div class="col-head">
+        <h3>{{ c.name }}</h3>
+        <div><span class="pill">{{ c.semantic_type.value }}</span> <span class="pill">{{ c.storage_dtype }}</span></div>
+      </div>
+      <div class="col-body">
+        <div>
+          <div class="kv">
+            <div><span>non-null</span><span>{{ c.count | thousands }}</span></div>
+            <div><span>missing</span><span>{{ c.missing_pct }}%</span></div>
+            <div><span>distinct</span><span>{{ c.unique | thousands }}</span></div>
+            <div><span>distinct %</span><span>{{ c.unique_pct }}%</span></div>
+            {% for k, v in c.details.items() if k != "top_values" %}
+            <div><span>{{ k | replace("_", " ") }}</span><span>{{ v if v is not none else "—" }}</span></div>
+            {% endfor %}
+          </div>
+          {% if c.details.top_values %}
+          <table style="margin-top:8px">
+            <tr><th>Top value</th><th>Count</th><th>%</th></tr>
+            {% for t in c.details.top_values[:5] %}
+            <tr><td><code>{{ t.value | truncate(40) }}</code></td><td>{{ t.count | thousands }}</td><td>{{ t.pct }}</td></tr>
+            {% endfor %}
+          </table>
+          {% endif %}
+        </div>
+        <div>{{ c.histogram | bars }}</div>
+      </div>
+    </section>
+  {% endfor %}
+  </div>
+
+  <footer>Generated by dataprof {{ version }} on {{ generated }}.</footer>
+</main>
+</body>
+</html>
