@@ -1,1 +1,0 @@
-{"description": "Installable Python CLI that profiles CSV/Parquet files into a static HTML report with data-quality alerts and a CI gate", "topics": ["python", "data-engineering", "data-quality", "data-profiling", "cli", "pandas", "parquet", "jinja2"]}
