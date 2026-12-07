@@ -1,1 +1,0 @@
-{"description": "Anomaly detection on synthetic CNC machine sensor data: seasonality-aware rolling z-scores + Isolation Forest, event-level eval", "topics": ["python", "data-science", "anomaly-detection", "isolation-forest", "time-series", "iot", "industrie-4-0", "scikit-learn", "predictive-maintenance"]}

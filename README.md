@@ -31,3 +31,4 @@ Stack across the projects: Python, SQL, pandas/Polars, PySpark, dbt, Airflow, Du
 | [delta-lake-local-lakehouse](https://github.com/SurajKumarrrrr/delta-lake-local-lakehouse) | Local Delta Lake lakehouse with delta-rs: bronze/silver/gold, MERGE upserts, time travel, schema evolution | 2026-12-04 |
 | [data-contracts-pydantic](https://github.com/SurajKumarrrrr/data-contracts-pydantic) | Versioned data contracts with Pydantic v2: compatibility checker, semver CI gate, DLQ validation, upcasters | 2026-12-05 |
 | [cli-data-profiler](https://github.com/SurajKumarrrrr/cli-data-profiler) | Installable Python CLI that profiles CSV/Parquet files into a static HTML report with data-quality alerts and a CI gate | 2026-12-06 |
+| [iot-anomaly-detection](https://github.com/SurajKumarrrrr/iot-anomaly-detection) | Anomaly detection on synthetic CNC machine sensor data: seasonality-aware rolling z-scores + Isolation Forest, event-level eval | 2026-12-07 |
