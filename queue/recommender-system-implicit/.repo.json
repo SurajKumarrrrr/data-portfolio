@@ -1,1 +1,0 @@
-{"description": "Implicit-feedback product recommender: ALS from scratch in NumPy vs baselines, offline eval (precision@k, NDCG)", "topics": ["python", "recommender-system", "machine-learning", "collaborative-filtering", "matrix-factorization", "numpy", "data-science"]}
