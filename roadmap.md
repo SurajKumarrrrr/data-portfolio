@@ -26,7 +26,7 @@ Reorder, add or delete lines freely. Format: `- [ ] repo-name — one-line idea`
 - [x] data-contracts-pydantic — data contracts between producer and consumer with Pydantic, versioning and contract tests
 - [x] cli-data-profiler — installable Python CLI that profiles CSV/Parquet files and outputs an HTML report
 - [x] iot-anomaly-detection — anomaly detection on machine sensor data (Isolation Forest, rolling z-scores), Industrie 4.0 framing
-- [ ] recommender-system-implicit — product recommender with implicit feedback (ALS) and offline evaluation (precision@k)
+- [x] recommender-system-implicit — product recommender with implicit feedback (ALS) and offline evaluation (precision@k)
 - [ ] postgres-cdc-pipeline — change data capture from PostgreSQL with logical replication into an analytics table
 - [ ] terraform-aws-data-lake — Terraform for an S3 + Glue + Athena data lake, with tflint/checkov in CI (plan only)
 - [ ] geo-analysis-germany — geospatial analysis with GeoPandas: population vs public services per German district

@@ -1,0 +1,27 @@
+[project]
+name = "recsys-implicit"
+version = "0.1.0"
+description = "Implicit-feedback product recommender (ALS from scratch) with offline evaluation"
+requires-python = ">=3.11"
+authors = [{ name = "Suraj Kumar Ajampudi" }]
+license = { text = "MIT" }
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "N"]
+ignore = ["N803", "N806"]
