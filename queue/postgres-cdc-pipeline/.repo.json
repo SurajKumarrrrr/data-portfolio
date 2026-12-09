@@ -1,1 +1,0 @@
-{"description": "PostgreSQL change data capture via pgoutput logical replication into a DuckDB analytics sink, exactly-once apply", "topics": ["python", "data-engineering", "postgresql", "cdc", "logical-replication", "duckdb", "etl", "streaming"]}
