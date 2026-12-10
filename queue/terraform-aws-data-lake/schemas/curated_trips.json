@@ -1,0 +1,25 @@
+{
+  "table": "trips",
+  "raw_columns": [
+    "trip_id",
+    "started_at",
+    "ended_at",
+    "start_station_id",
+    "end_station_id",
+    "bike_type",
+    "user_type",
+    "price_eur"
+  ],
+  "columns": [
+    {"name": "trip_id", "type": "string", "comment": "Unique trip identifier"},
+    {"name": "started_at", "type": "timestamp", "comment": "Trip start (UTC)"},
+    {"name": "ended_at", "type": "timestamp", "comment": "Trip end (UTC)"},
+    {"name": "start_station_id", "type": "string", "comment": "Station where the trip started"},
+    {"name": "end_station_id", "type": "string", "comment": "Station where the trip ended"},
+    {"name": "bike_type", "type": "string", "comment": "classic or ebike"},
+    {"name": "user_type", "type": "string", "comment": "member or casual"},
+    {"name": "price_eur", "type": "double", "comment": "Price charged in EUR"},
+    {"name": "duration_min", "type": "double", "comment": "Trip duration in minutes"},
+    {"name": "ingested_at", "type": "timestamp", "comment": "When the ETL run wrote the row (UTC)"}
+  ]
+}

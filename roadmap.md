@@ -28,7 +28,7 @@ Reorder, add or delete lines freely. Format: `- [ ] repo-name — one-line idea`
 - [x] iot-anomaly-detection — anomaly detection on machine sensor data (Isolation Forest, rolling z-scores), Industrie 4.0 framing
 - [x] recommender-system-implicit — product recommender with implicit feedback (ALS) and offline evaluation (precision@k)
 - [x] postgres-cdc-pipeline — change data capture from PostgreSQL with logical replication into an analytics table
-- [ ] terraform-aws-data-lake — Terraform for an S3 + Glue + Athena data lake, with tflint/checkov in CI (plan only)
+- [x] terraform-aws-data-lake — Terraform for an S3 + Glue + Athena data lake, with tflint/checkov in CI (plan only)
 - [ ] geo-analysis-germany — geospatial analysis with GeoPandas: population vs public services per German district
 - [ ] local-rag-document-qa — document Q&A over German PDFs with local embeddings and a small evaluation set
 - [ ] scd2-dimension-loader — Slowly Changing Dimension Type 2 loader in SQL + Python with full test coverage

@@ -1,0 +1,5 @@
+aws_region         = "eu-central-1"
+project            = "bikelake"
+environment        = "dev"
+owner              = "suraj"
+raw_retention_days = 90
