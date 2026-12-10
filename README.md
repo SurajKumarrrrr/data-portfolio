@@ -34,3 +34,4 @@ Stack across the projects: Python, SQL, pandas/Polars, PySpark, dbt, Airflow, Du
 | [iot-anomaly-detection](https://github.com/SurajKumarrrrr/iot-anomaly-detection) | Anomaly detection on synthetic CNC machine sensor data: seasonality-aware rolling z-scores + Isolation Forest, event-level eval | 2026-12-07 |
 | [recommender-system-implicit](https://github.com/SurajKumarrrrr/recommender-system-implicit) | Implicit-feedback product recommender: ALS from scratch in NumPy vs baselines, offline eval (precision@k, NDCG) | 2026-12-08 |
 | [postgres-cdc-pipeline](https://github.com/SurajKumarrrrr/postgres-cdc-pipeline) | PostgreSQL change data capture via pgoutput logical replication into a DuckDB analytics sink, exactly-once apply | 2026-12-09 |
+| [terraform-aws-data-lake](https://github.com/SurajKumarrrrr/terraform-aws-data-lake) | Terraform AWS data lake (S3, Glue, Athena) with a tested Glue ETL job, policy-as-code tests, checkov + tflint CI | 2026-12-10 |
