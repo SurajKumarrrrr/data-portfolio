@@ -1,0 +1,1 @@
+{"description": "Offline Q&A over German PDFs: pypdf ingestion, BM25 + local LSA embeddings, hybrid RRF retrieval, evaluation set", "topics": ["python", "rag", "information-retrieval", "nlp", "german", "bm25", "scikit-learn", "pdf", "evaluation", "data-science"]}
