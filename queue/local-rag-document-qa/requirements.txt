@@ -1,4 +1,0 @@
-numpy>=1.26,<3
-scikit-learn>=1.4,<2
-pypdf>=4,<7
-fpdf2>=2.7,<3
