@@ -37,3 +37,4 @@ Stack across the projects: Python, SQL, pandas/Polars, PySpark, dbt, Airflow, Du
 | [terraform-aws-data-lake](https://github.com/SurajKumarrrrr/terraform-aws-data-lake) | Terraform AWS data lake (S3, Glue, Athena) with a tested Glue ETL job, policy-as-code tests, checkov + tflint CI | 2026-12-10 |
 | [geo-analysis-germany](https://github.com/SurajKumarrrrr/geo-analysis-germany) | GeoPandas analysis of population vs public services per district: spatial joins, accessibility, Moran's I, maps | 2026-12-11 |
 | [local-rag-document-qa](https://github.com/SurajKumarrrrr/local-rag-document-qa) | Offline Q&A over German PDFs: pypdf ingestion, BM25 + local LSA embeddings, hybrid RRF retrieval, evaluation set | 2026-12-12 |
+| [scd2-dimension-loader](https://github.com/SurajKumarrrrr/scd2-dimension-loader) | SCD Type 2 dimension loader in DuckDB SQL + Python: idempotent loads, deletes, audit log, history reconciliation | 2026-12-13 |
