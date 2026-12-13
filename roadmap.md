@@ -31,5 +31,5 @@ Reorder, add or delete lines freely. Format: `- [ ] repo-name — one-line idea`
 - [x] terraform-aws-data-lake — Terraform for an S3 + Glue + Athena data lake, with tflint/checkov in CI (plan only)
 - [x] geo-analysis-germany — geospatial analysis with GeoPandas: population vs public services per German district
 - [x] local-rag-document-qa — document Q&A over German PDFs with local embeddings and a small evaluation set
-- [ ] scd2-dimension-loader — Slowly Changing Dimension Type 2 loader in SQL + Python with full test coverage
+- [x] scd2-dimension-loader — Slowly Changing Dimension Type 2 loader in SQL + Python with full test coverage
 - [ ] data-pipeline-observability — pipeline monitoring: run metadata, freshness/volume checks, alerting via webhook

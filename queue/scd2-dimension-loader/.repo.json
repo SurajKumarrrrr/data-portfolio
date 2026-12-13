@@ -1,0 +1,1 @@
+{"description": "SCD Type 2 dimension loader in DuckDB SQL + Python: idempotent loads, deletes, audit log, history reconciliation", "topics": ["python", "sql", "duckdb", "data-engineering", "data-warehouse", "scd2", "dimensional-modeling", "pytest"]}
