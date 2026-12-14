@@ -1,0 +1,21 @@
+# Monitoring configuration. Times are UTC.
+# Keys map 1:1 to the dataclasses in src/pipeobs/config.py.
+
+[pipelines.orders_daily]
+schedule = { hour = 2, minute = 0, grace_minutes = 45 }
+freshness = { warn_after_hours = 26, fail_after_hours = 30 }
+volume = { method = "robust_z", same_weekday = true, z_warn = 3.5, z_fail = 6.0 }
+duration = { warn_factor = 2.0, fail_factor = 3.0 }
+
+[pipelines.web_events]
+schedule = { hour = 3, minute = 0, grace_minutes = 45 }
+freshness = { warn_after_hours = 26, fail_after_hours = 30 }
+volume = { method = "robust_z", same_weekday = true, z_warn = 3.5, z_fail = 6.0 }
+duration = { warn_factor = 2.0, fail_factor = 3.0 }
+
+[pipelines.customers_snapshot]
+schedule = { hour = 1, minute = 30, grace_minutes = 45 }
+freshness = { warn_after_hours = 26, fail_after_hours = 30 }
+# Slowly growing table: a shorter lookback keeps the baseline close to today's size.
+volume = { method = "robust_z", same_weekday = true, lookback_runs = 35, z_warn = 3.5, z_fail = 6.0 }
+duration = { warn_factor = 2.0, fail_factor = 3.0 }
