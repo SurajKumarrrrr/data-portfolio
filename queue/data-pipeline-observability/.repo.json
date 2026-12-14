@@ -1,1 +1,0 @@
-{"description": "Pipeline observability in pure Python: run metadata, freshness/volume/duration checks, deduped webhook alerts", "topics": ["python", "data-engineering", "observability", "data-quality", "monitoring", "alerting", "sqlite", "anomaly-detection"]}
