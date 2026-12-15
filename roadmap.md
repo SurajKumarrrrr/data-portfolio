@@ -33,3 +33,13 @@ Reorder, add or delete lines freely. Format: `- [ ] repo-name — one-line idea`
 - [x] local-rag-document-qa — document Q&A over German PDFs with local embeddings and a small evaluation set
 - [x] scd2-dimension-loader — Slowly Changing Dimension Type 2 loader in SQL + Python with full test coverage
 - [x] data-pipeline-observability — pipeline monitoring: run metadata, freshness/volume checks, alerting via webhook
+- [x] feature-store-point-in-time — mini feature store: point-in-time correct training sets (DuckDB ASOF joins), online store in SQLite, leakage demo
+- [ ] ml-drift-monitoring — data and prediction drift monitoring (PSI, KS, chi²) with batch reports and alert thresholds
+- [ ] uplift-modeling-marketing — uplift modeling for a coupon campaign: T-/X-learner, Qini curves, targeting policy
+- [ ] aws-s3-lambda-etl-moto — event-driven S3 → Lambda → Parquet ETL, fully tested offline with moto
+- [ ] data-vault-duckdb — Data Vault 2.0 (hubs, links, satellites) loader on DuckDB with hash keys and business vault views
+- [ ] dvc-reproducible-ml-pipeline — DVC-staged ML pipeline (prepare → train → evaluate) with params, metrics diff and caching
+- [ ] customer-churn-survival-analysis — survival analysis of subscription churn: Kaplan-Meier, Cox PH, CLV estimates
+- [ ] duckdb-query-performance-lab — SQL performance lab: EXPLAIN ANALYZE, partition pruning, join order, Parquet layout benchmarks
+- [ ] inventory-optimization-simulation — safety stock and reorder-point optimisation with Monte Carlo demand simulation
+- [ ] onnx-model-serving-benchmark — scikit-learn → ONNX export, parity tests and latency benchmark vs native, FastAPI endpoint
