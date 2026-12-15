@@ -1,1 +1,0 @@
-{"description": "Point-in-time correct mini feature store: DuckDB ASOF joins, SQLite online store, leakage and skew tests", "topics": ["python", "feature-store", "mlops", "duckdb", "sqlite", "data-leakage", "machine-learning", "data-engineering", "scikit-learn"]}

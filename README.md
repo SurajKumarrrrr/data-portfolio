@@ -39,3 +39,4 @@ Stack across the projects: Python, SQL, pandas/Polars, PySpark, dbt, Airflow, Du
 | [local-rag-document-qa](https://github.com/SurajKumarrrrr/local-rag-document-qa) | Offline Q&A over German PDFs: pypdf ingestion, BM25 + local LSA embeddings, hybrid RRF retrieval, evaluation set | 2026-12-12 |
 | [scd2-dimension-loader](https://github.com/SurajKumarrrrr/scd2-dimension-loader) | SCD Type 2 dimension loader in DuckDB SQL + Python: idempotent loads, deletes, audit log, history reconciliation | 2026-12-13 |
 | [data-pipeline-observability](https://github.com/SurajKumarrrrr/data-pipeline-observability) | Pipeline observability in pure Python: run metadata, freshness/volume/duration checks, deduped webhook alerts | 2026-12-14 |
+| [feature-store-point-in-time](https://github.com/SurajKumarrrrr/feature-store-point-in-time) | Point-in-time correct mini feature store: DuckDB ASOF joins, SQLite online store, leakage and skew tests | 2026-12-15 |
