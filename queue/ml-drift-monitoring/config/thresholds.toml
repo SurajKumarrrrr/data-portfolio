@@ -1,0 +1,27 @@
+# Alerting policy for driftwatch.
+#
+# PSI is the effect size that decides severity. The statistical test (KS for numeric,
+# chi-squared for categorical) is only a gate: with thousands of rows per batch almost
+# any difference is "significant", so a tiny p-value alone never raises an alert.
+
+[psi]
+warn = 0.10    # common rule of thumb: 0.1-0.25 = moderate shift
+alert = 0.25   # > 0.25 = major shift
+bins = 10      # quantile bins fitted on the reference window
+
+[tests]
+alpha = 0.01            # significance level before multiple-testing correction
+bonferroni = true       # divide alpha by the number of features checked per batch
+
+[prediction]
+psi_warn = 0.10
+psi_alert = 0.20        # stricter: the score distribution is what the business sees
+
+[performance]
+min_auc = 0.70          # absolute floor once delayed labels arrive
+max_auc_drop = 0.05     # relative to the AUC on the reference window
+max_calibration_gap = 0.03  # |observed default rate - mean predicted score| -> warn
+label_lag_weeks = 4     # defaults are only known weeks after the application
+
+[profile]
+ks_sample_size = 2000   # reference values kept for KS tests (deterministic subsample)

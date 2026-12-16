@@ -1,0 +1,1 @@
+{"description": "Batch data & prediction drift monitoring for ML models: PSI, KS, chi² with alert policy, delayed-label checks, CLI gate", "topics": ["python", "mlops", "data-drift", "model-monitoring", "machine-learning", "scikit-learn", "scipy", "data-science"]}
