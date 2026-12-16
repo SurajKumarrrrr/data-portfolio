@@ -40,3 +40,4 @@ Stack across the projects: Python, SQL, pandas/Polars, PySpark, dbt, Airflow, Du
 | [scd2-dimension-loader](https://github.com/SurajKumarrrrr/scd2-dimension-loader) | SCD Type 2 dimension loader in DuckDB SQL + Python: idempotent loads, deletes, audit log, history reconciliation | 2026-12-13 |
 | [data-pipeline-observability](https://github.com/SurajKumarrrrr/data-pipeline-observability) | Pipeline observability in pure Python: run metadata, freshness/volume/duration checks, deduped webhook alerts | 2026-12-14 |
 | [feature-store-point-in-time](https://github.com/SurajKumarrrrr/feature-store-point-in-time) | Point-in-time correct mini feature store: DuckDB ASOF joins, SQLite online store, leakage and skew tests | 2026-12-15 |
+| [ml-drift-monitoring](https://github.com/SurajKumarrrrr/ml-drift-monitoring) | Batch data & prediction drift monitoring for ML models: PSI, KS, chi² with alert policy, delayed-label checks, CLI gate | 2026-12-16 |
