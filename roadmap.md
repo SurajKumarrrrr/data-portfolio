@@ -35,7 +35,7 @@ Reorder, add or delete lines freely. Format: `- [ ] repo-name — one-line idea`
 - [x] data-pipeline-observability — pipeline monitoring: run metadata, freshness/volume checks, alerting via webhook
 - [x] feature-store-point-in-time — mini feature store: point-in-time correct training sets (DuckDB ASOF joins), online store in SQLite, leakage demo
 - [x] ml-drift-monitoring — data and prediction drift monitoring (PSI, KS, chi²) with batch reports and alert thresholds
-- [ ] uplift-modeling-marketing — uplift modeling for a coupon campaign: T-/X-learner, Qini curves, targeting policy
+- [x] uplift-modeling-marketing — uplift modeling for a coupon campaign: T-/X-learner, Qini curves, targeting policy
 - [ ] aws-s3-lambda-etl-moto — event-driven S3 → Lambda → Parquet ETL, fully tested offline with moto
 - [ ] data-vault-duckdb — Data Vault 2.0 (hubs, links, satellites) loader on DuckDB with hash keys and business vault views
 - [ ] dvc-reproducible-ml-pipeline — DVC-staged ML pipeline (prepare → train → evaluate) with params, metrics diff and caching
