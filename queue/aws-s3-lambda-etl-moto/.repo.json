@@ -1,0 +1,1 @@
+{"description": "Event-driven S3 -> Lambda -> Parquet ETL with validation, quarantine and idempotency, tested offline with moto", "topics": ["python", "aws", "aws-lambda", "s3", "data-engineering", "etl", "moto", "parquet", "serverless", "pytest"]}

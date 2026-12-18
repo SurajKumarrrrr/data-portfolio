@@ -1,0 +1,84 @@
+# AWS SAM template showing how the handler would be wired up in a real account.
+# NOT deployed or exercised by the tests: everything in this repo runs offline on moto.
+# Deploy (in your own account): sam build && sam deploy --guided
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: S3 -> Lambda -> Parquet ETL for POS order exports
+
+Parameters:
+  Env:
+    Type: String
+    Default: dev
+
+Resources:
+  RawBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "retail-raw-${Env}-${AWS::AccountId}"
+
+  CuratedBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "retail-curated-${Env}-${AWS::AccountId}"
+
+  QuarantineBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "retail-quarantine-${Env}-${AWS::AccountId}"
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-quarantine
+            Status: Enabled
+            ExpirationInDays: 90
+
+  EtlDeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      MessageRetentionPeriod: 1209600  # 14 days
+
+  EtlFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../src/
+      Handler: s3etl.handler.lambda_handler
+      Runtime: python3.11
+      Architectures: [arm64]
+      MemorySize: 1024
+      Timeout: 120
+      # pandas + pyarrow come from the AWS-managed "AWS SDK for pandas" layer
+      # (region-specific ARN), keeping the deployment package small.
+      Layers:
+        - !Sub "arn:aws:lambda:${AWS::Region}:336392948345:layer:AWSSDKPandas-Python311-Arm64:20"
+      Environment:
+        Variables:
+          ETL_RAW_BUCKET: !Sub "retail-raw-${Env}-${AWS::AccountId}"
+          ETL_CURATED_BUCKET: !Ref CuratedBucket
+          ETL_QUARANTINE_BUCKET: !Ref QuarantineBucket
+          ETL_RAW_PREFIX: incoming/orders/
+      DeadLetterQueue:
+        Type: SQS
+        TargetArn: !GetAtt EtlDeadLetterQueue.Arn
+      Policies:
+        - S3ReadPolicy:
+            BucketName: !Sub "retail-raw-${Env}-${AWS::AccountId}"
+        - S3CrudPolicy:
+            BucketName: !Ref CuratedBucket
+        - S3CrudPolicy:
+            BucketName: !Ref QuarantineBucket
+      Events:
+        OrderFileCreated:
+          Type: S3
+          Properties:
+            Bucket: !Ref RawBucket
+            Events: s3:ObjectCreated:*
+            Filter:
+              S3Key:
+                Rules:
+                  - Name: prefix
+                    Value: incoming/orders/
+
+Outputs:
+  FunctionName:
+    Value: !Ref EtlFunction
+  CuratedBucketName:
+    Value: !Ref CuratedBucket
