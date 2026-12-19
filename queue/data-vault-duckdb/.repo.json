@@ -1,0 +1,1 @@
+{"description": "Metadata-driven Data Vault 2.0 loader on DuckDB: hash keys, hubs/links/satellites, PIT tables, as-of marts", "topics": ["python", "data-engineering", "data-vault", "duckdb", "sql", "data-warehouse", "data-modeling", "etl", "pytest"]}
