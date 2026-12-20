@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: ruff check .
+      - run: pytest -q
+      - name: Reproduce the pipeline with DVC
+        run: |
+          dvc repro
+          dvc metrics show
+      - name: Second repro must be a no-op (everything cached)
+        run: |
+          dvc repro | tee repro2.log
+          ! grep -q "Running stage" repro2.log

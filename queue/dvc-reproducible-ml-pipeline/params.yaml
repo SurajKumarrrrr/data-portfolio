@@ -1,0 +1,31 @@
+# Single source of truth for every tunable value in the pipeline.
+# DVC tracks the keys each stage declares under `params:` in dvc.yaml, so changing
+# e.g. train.model only re-runs `train` and `evaluate`.
+seed: 42
+
+generate:
+  n_rows: 20000
+  reference_year: 2025
+
+prepare:
+  test_size: 0.2
+  min_price: 500
+  max_price: 200000
+  max_mileage_km: 600000
+
+train:
+  model: hist_gb # one of: ridge | random_forest | hist_gb
+  log_target: true
+  ridge:
+    alpha: 1.0
+  random_forest:
+    n_estimators: 200
+    max_depth: 16
+    min_samples_leaf: 2
+  hist_gb:
+    max_iter: 400
+    learning_rate: 0.06
+    max_leaf_nodes: 31
+
+evaluate:
+  segment_column: fuel_type

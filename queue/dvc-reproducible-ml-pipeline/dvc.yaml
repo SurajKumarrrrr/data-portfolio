@@ -1,0 +1,71 @@
+stages:
+  generate:
+    cmd: PYTHONPATH=src python -m dvcml.generate --out data/raw/listings.csv
+    deps:
+      - src/dvcml/generate.py
+    params:
+      - seed
+      - generate
+    outs:
+      - data/raw/listings.csv
+
+  prepare:
+    cmd: >-
+      PYTHONPATH=src python -m dvcml.prepare --raw data/raw/listings.csv
+      --out-dir data/prepared --report reports/prepare.json
+    deps:
+      - src/dvcml/prepare.py
+      - src/dvcml/features.py
+      - data/raw/listings.csv
+    params:
+      - seed
+      - prepare
+      - generate.reference_year
+    outs:
+      - data/prepared
+    metrics:
+      - reports/prepare.json:
+          cache: false
+
+  train:
+    cmd: >-
+      PYTHONPATH=src python -m dvcml.train --train data/prepared/train.parquet
+      --model models/model.joblib
+    deps:
+      - src/dvcml/train.py
+      - src/dvcml/features.py
+      - data/prepared/train.parquet
+    params:
+      - seed
+      - train
+    outs:
+      - models/model.joblib
+
+  evaluate:
+    cmd: >-
+      PYTHONPATH=src python -m dvcml.evaluate --model models/model.joblib
+      --train data/prepared/train.parquet --test data/prepared/test.parquet
+      --metrics reports/metrics.json --plots-dir reports/plots
+    deps:
+      - src/dvcml/evaluate.py
+      - models/model.joblib
+      - data/prepared/train.parquet
+      - data/prepared/test.parquet
+    params:
+      - seed
+      - evaluate
+      - train.model
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    plots:
+      - reports/plots/predictions.csv:
+          cache: false
+          x: actual
+          y: predicted
+          template: scatter
+      - reports/plots/importance.csv:
+          cache: false
+          x: mae_increase_eur
+          y: feature
+          template: bar_horizontal

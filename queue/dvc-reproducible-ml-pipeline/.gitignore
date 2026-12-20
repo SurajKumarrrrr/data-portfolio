@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+build/
+
+# pipeline outputs: tracked by DVC (dvc.lock + cache), not by git
+/data/
+/models/
+/reports/plots/

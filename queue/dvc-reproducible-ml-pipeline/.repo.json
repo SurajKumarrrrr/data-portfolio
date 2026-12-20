@@ -1,0 +1,1 @@
+{"description": "DVC-staged ML pipeline (generate → prepare → train → evaluate) with params, cached stages, experiments and metrics diff", "topics": ["python", "machine-learning", "mlops", "dvc", "scikit-learn", "reproducibility", "data-pipeline", "pytest"]}

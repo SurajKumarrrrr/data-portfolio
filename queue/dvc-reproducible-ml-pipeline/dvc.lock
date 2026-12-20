@@ -1,0 +1,132 @@
+schema: '2.0'
+stages:
+  generate:
+    cmd: PYTHONPATH=src python -m dvcml.generate --out data/raw/listings.csv
+    deps:
+    - path: src/dvcml/generate.py
+      hash: md5
+      md5: 9f7173b056b3f6c457353887656ab5c4
+      size: 6759
+    params:
+      params.yaml:
+        generate:
+          n_rows: 20000
+          reference_year: 2025
+        seed: 42
+    outs:
+    - path: data/raw/listings.csv
+      hash: md5
+      md5: c79b340071553f3098e5b64c4e55198f
+      size: 1583027
+  prepare:
+    cmd: PYTHONPATH=src python -m dvcml.prepare --raw data/raw/listings.csv 
+      --out-dir data/prepared --report reports/prepare.json
+    deps:
+    - path: data/raw/listings.csv
+      hash: md5
+      md5: c79b340071553f3098e5b64c4e55198f
+      size: 1583027
+    - path: src/dvcml/features.py
+      hash: md5
+      md5: 27992f196d8ef06b21fae8d3893db0ce
+      size: 933
+    - path: src/dvcml/prepare.py
+      hash: md5
+      md5: f2272d19ea6de78723a1aed9770f5c30
+      size: 3960
+    params:
+      params.yaml:
+        generate.reference_year: 2025
+        prepare:
+          test_size: 0.2
+          min_price: 500
+          max_price: 200000
+          max_mileage_km: 600000
+        seed: 42
+    outs:
+    - path: data/prepared
+      hash: md5
+      md5: 6782cda691fea31205870c7462a9dae2.dir
+      size: 408976
+      nfiles: 2
+    - path: reports/prepare.json
+      hash: md5
+      md5: 1d75afabaa0576f2aa0b1f17a754eef9
+      size: 246
+  train:
+    cmd: PYTHONPATH=src python -m dvcml.train --train 
+      data/prepared/train.parquet --model models/model.joblib
+    deps:
+    - path: data/prepared/train.parquet
+      hash: md5
+      md5: f68c9970dff2f45ac22c3ba4b97102d0
+      size: 311065
+    - path: src/dvcml/features.py
+      hash: md5
+      md5: 27992f196d8ef06b21fae8d3893db0ce
+      size: 933
+    - path: src/dvcml/train.py
+      hash: md5
+      md5: ecfa1d6e62fc87eedda7f66873cb9a35
+      size: 3139
+    params:
+      params.yaml:
+        seed: 42
+        train:
+          model: hist_gb
+          log_target: true
+          ridge:
+            alpha: 1.0
+          random_forest:
+            n_estimators: 200
+            max_depth: 16
+            min_samples_leaf: 2
+          hist_gb:
+            max_iter: 400
+            learning_rate: 0.06
+            max_leaf_nodes: 31
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: 9c58de35c3a1555d8e98fb07ab5ea368
+      size: 810919
+  evaluate:
+    cmd: PYTHONPATH=src python -m dvcml.evaluate --model models/model.joblib 
+      --train data/prepared/train.parquet --test data/prepared/test.parquet 
+      --metrics reports/metrics.json --plots-dir reports/plots
+    deps:
+    - path: data/prepared/test.parquet
+      hash: md5
+      md5: 4083b7772e91bf74a90c5c17e5d90c66
+      size: 97911
+    - path: data/prepared/train.parquet
+      hash: md5
+      md5: f68c9970dff2f45ac22c3ba4b97102d0
+      size: 311065
+    - path: models/model.joblib
+      hash: md5
+      md5: 9c58de35c3a1555d8e98fb07ab5ea368
+      size: 810919
+    - path: src/dvcml/evaluate.py
+      hash: md5
+      md5: 25b8470f2d0b5f0aee4cc028e54886d9
+      size: 4932
+    params:
+      params.yaml:
+        evaluate:
+          segment_column: fuel_type
+        seed: 42
+        train.model: hist_gb
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 3f6846be5926a1c2993938f97d4bf452
+      size: 440
+    - path: reports/plots/importance.csv
+      hash: md5
+      md5: b208d9f14b77b508a3c332ab414348af
+      size: 212
+    - path: reports/plots/predictions.csv
+      hash: md5
+      md5: ee14931ebdc6692927cdcfde157939c2
+      size: 81932

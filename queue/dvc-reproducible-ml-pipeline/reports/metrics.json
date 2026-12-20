@@ -1,0 +1,23 @@
+{
+  "baseline": {
+    "mae": 3346.9499,
+    "mape_pct": 23.3983,
+    "r2": 0.8579,
+    "rmse": 5133.7372
+  },
+  "mae_by_fuel_type": {
+    "Diesel": 1538.6313,
+    "Electric": 2643.1747,
+    "Hybrid": 1820.1916,
+    "Petrol": 1539.9257
+  },
+  "mae_improvement_vs_baseline_pct": 49.5997,
+  "model": {
+    "mae": 1686.8715,
+    "mape_pct": 10.2982,
+    "r2": 0.9596,
+    "rmse": 2737.7283
+  },
+  "model_name": "hist_gb",
+  "test_rows": 3972
+}
