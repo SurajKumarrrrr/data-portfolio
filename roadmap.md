@@ -39,7 +39,7 @@ Reorder, add or delete lines freely. Format: `- [ ] repo-name — one-line idea`
 - [x] aws-s3-lambda-etl-moto — event-driven S3 → Lambda → Parquet ETL, fully tested offline with moto
 - [x] data-vault-duckdb — Data Vault 2.0 (hubs, links, satellites) loader on DuckDB with hash keys and business vault views
 - [x] dvc-reproducible-ml-pipeline — DVC-staged ML pipeline (prepare → train → evaluate) with params, metrics diff and caching
-- [ ] customer-churn-survival-analysis — survival analysis of subscription churn: Kaplan-Meier, Cox PH, CLV estimates
+- [x] customer-churn-survival-analysis — survival analysis of subscription churn: Kaplan-Meier, Cox PH, CLV estimates
 - [ ] duckdb-query-performance-lab — SQL performance lab: EXPLAIN ANALYZE, partition pruning, join order, Parquet layout benchmarks
 - [ ] inventory-optimization-simulation — safety stock and reorder-point optimisation with Monte Carlo demand simulation
 - [ ] onnx-model-serving-benchmark — scikit-learn → ONNX export, parity tests and latency benchmark vs native, FastAPI endpoint
