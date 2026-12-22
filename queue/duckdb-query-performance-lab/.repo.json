@@ -1,0 +1,1 @@
+{"description": "DuckDB SQL performance lab: EXPLAIN ANALYZE parsing, partition pruning, zone maps, join order, Parquet layouts", "topics": ["python", "duckdb", "sql", "parquet", "query-optimization", "data-engineering", "performance", "benchmarking", "pytest"]}

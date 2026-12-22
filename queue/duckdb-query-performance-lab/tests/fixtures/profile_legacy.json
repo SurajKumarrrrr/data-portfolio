@@ -1,0 +1,9 @@
+{
+  "children": [
+    {"operator_type": "HASH_GROUP_BY", "operator_name": "HASH_GROUP_BY", "operator_cardinality": 3, "operator_timing": 0.01,
+     "extra_info": {}, "children": [
+       {"operator_type": "TABLE_SCAN", "operator_name": "SEQ_SCAN", "operator_cardinality": 1000, "operator_timing": 0.02,
+        "extra_info": {}, "children": []}
+     ]}
+  ]
+}

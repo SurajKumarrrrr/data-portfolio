@@ -1,0 +1,17 @@
+{
+  "io": {"total_bytes_read": 4096},
+  "operator": [
+    {"type": "RESULT_COLLECTOR", "name": "RESULT_COLLECTOR", "intermediate_rows": 0, "timing": 0.0, "extra_info": {},
+     "children": [
+       {"type": "HASH_JOIN", "name": "HASH_JOIN", "intermediate_rows": 120, "timing": 0.002, "extra_info": {"Join Type": "INNER"},
+        "children": [
+          {"type": "TABLE_SCAN", "name": "READ_PARQUET", "intermediate_rows": 500, "rows_scanned": 500,
+           "row_groups_scanned": 1, "total_row_groups_to_scan": 4, "timing": 0.001,
+           "extra_info": {"Scanning Files": "1/12", "Total Files Read": "1"}},
+          {"type": "TABLE_SCAN", "name": "PARQUET_SCAN", "intermediate_rows": 30, "rows_scanned": 30,
+           "row_groups_scanned": 2, "total_row_groups_to_scan": 2, "timing": 0.0005,
+           "extra_info": {"Total Files Read": "1"}}
+        ]}
+     ]}
+  ]
+}
