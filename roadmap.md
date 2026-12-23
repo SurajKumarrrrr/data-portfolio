@@ -41,5 +41,5 @@ Reorder, add or delete lines freely. Format: `- [ ] repo-name — one-line idea`
 - [x] dvc-reproducible-ml-pipeline — DVC-staged ML pipeline (prepare → train → evaluate) with params, metrics diff and caching
 - [x] customer-churn-survival-analysis — survival analysis of subscription churn: Kaplan-Meier, Cox PH, CLV estimates
 - [x] duckdb-query-performance-lab — SQL performance lab: EXPLAIN ANALYZE, partition pruning, join order, Parquet layout benchmarks
-- [ ] inventory-optimization-simulation — safety stock and reorder-point optimisation with Monte Carlo demand simulation
+- [x] inventory-optimization-simulation — safety stock and reorder-point optimisation with Monte Carlo demand simulation
 - [ ] onnx-model-serving-benchmark — scikit-learn → ONNX export, parity tests and latency benchmark vs native, FastAPI endpoint
