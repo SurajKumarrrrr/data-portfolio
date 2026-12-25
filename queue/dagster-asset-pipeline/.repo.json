@@ -1,0 +1,1 @@
+{"description": "Dagster asset pipeline on DuckDB: daily partitions, idempotent loads, asset checks, schedules, quarantine", "topics": ["python", "data-engineering", "dagster", "duckdb", "orchestration", "etl", "data-quality", "sql", "pandas"]}

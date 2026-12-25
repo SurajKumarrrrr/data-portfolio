@@ -43,3 +43,13 @@ Reorder, add or delete lines freely. Format: `- [ ] repo-name — one-line idea`
 - [x] duckdb-query-performance-lab — SQL performance lab: EXPLAIN ANALYZE, partition pruning, join order, Parquet layout benchmarks
 - [x] inventory-optimization-simulation — safety stock and reorder-point optimisation with Monte Carlo demand simulation
 - [x] onnx-model-serving-benchmark — scikit-learn → ONNX export, parity tests and latency benchmark vs native, FastAPI endpoint
+- [x] dagster-asset-pipeline — Dagster software-defined assets for a bike-sharing pipeline: daily partitions, asset checks, schedules, DuckDB IO
+- [ ] sql-column-lineage-sqlglot — column-level lineage from a folder of SQL models with sqlglot: lineage graph, impact analysis, CI check
+- [ ] entity-resolution-record-linkage — customer deduplication: blocking, fuzzy string features, match classifier, precision/recall per threshold
+- [ ] cloud-finops-cost-analytics — FinOps analytics on AWS Cost & Usage-style data: tag coverage, cost anomalies, rightsizing candidates
+- [ ] price-elasticity-retail — price elasticity estimation (log-log, double ML) and a markdown pricing simulator for retail SKUs
+- [ ] hierarchical-sales-forecasting — store × product forecasting with reconciliation (bottom-up, top-down, MinT) and backtests
+- [ ] model-explainability-shap — SHAP global/local explanations for a credit model, fairness slices and a generated model card
+- [ ] supply-chain-graph-analytics — supplier network analysis with NetworkX: centrality, single points of failure, disruption simulation
+- [ ] optuna-hpo-lightgbm — hyperparameter optimisation with Optuna: pruning, nested CV, and an honest held-out test report
+- [ ] warehouse-read-api-fastapi — FastAPI + SQLAlchemy read API over an analytics mart: keyset pagination, caching, contract tests
