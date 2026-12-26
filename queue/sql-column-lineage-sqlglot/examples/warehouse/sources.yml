@@ -1,0 +1,36 @@
+# Raw tables loaded by the ingestion layer (column name: DuckDB type).
+sources:
+  raw:
+    customers:
+      id: INTEGER
+      first_name: VARCHAR
+      last_name: VARCHAR
+      email: VARCHAR
+      country_code: VARCHAR
+      created_at: TIMESTAMP
+    orders:
+      id: INTEGER
+      customer_id: INTEGER
+      order_date: TIMESTAMP
+      status: VARCHAR
+      shipping_cost: DECIMAL(10, 2)
+      _loaded_at: TIMESTAMP
+    order_items:
+      id: INTEGER
+      order_id: INTEGER
+      product_id: INTEGER
+      quantity: INTEGER
+      unit_price: DECIMAL(10, 2)
+      discount_pct: DOUBLE
+    products:
+      id: INTEGER
+      sku: VARCHAR
+      name: VARCHAR
+      category: VARCHAR
+      unit_cost: DECIMAL(10, 2)
+    payments:
+      id: INTEGER
+      order_id: INTEGER
+      method: VARCHAR
+      amount_cents: BIGINT
+      paid_at: TIMESTAMP

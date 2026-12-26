@@ -44,7 +44,7 @@ Reorder, add or delete lines freely. Format: `- [ ] repo-name — one-line idea`
 - [x] inventory-optimization-simulation — safety stock and reorder-point optimisation with Monte Carlo demand simulation
 - [x] onnx-model-serving-benchmark — scikit-learn → ONNX export, parity tests and latency benchmark vs native, FastAPI endpoint
 - [x] dagster-asset-pipeline — Dagster software-defined assets for a bike-sharing pipeline: daily partitions, asset checks, schedules, DuckDB IO
-- [ ] sql-column-lineage-sqlglot — column-level lineage from a folder of SQL models with sqlglot: lineage graph, impact analysis, CI check
+- [x] sql-column-lineage-sqlglot — column-level lineage from a folder of SQL models with sqlglot: lineage graph, impact analysis, CI check
 - [ ] entity-resolution-record-linkage — customer deduplication: blocking, fuzzy string features, match classifier, precision/recall per threshold
 - [ ] cloud-finops-cost-analytics — FinOps analytics on AWS Cost & Usage-style data: tag coverage, cost anomalies, rightsizing candidates
 - [ ] price-elasticity-retail — price elasticity estimation (log-log, double ML) and a markdown pricing simulator for retail SKUs

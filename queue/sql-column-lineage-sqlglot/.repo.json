@@ -1,0 +1,1 @@
+{"description": "Column-level SQL lineage with sqlglot: lineage graph, impact analysis and a CI check that blocks breaking PRs", "topics": ["python", "data-engineering", "sqlglot", "data-lineage", "sql", "duckdb", "networkx", "data-governance", "ci", "analytics-engineering"]}
